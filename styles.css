@@ -1,0 +1,118 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  #bg-video {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  
+  #animated-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #89f7fe, #66a6ff);
+    background-size: 800% 800%;
+    animation: gradientShift 15s ease infinite;
+    z-index: -3;
+    display: none;
+  }
+  
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  .calculator {
+    background: rgba(255,255,255,0.9);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    width: 260px;
+    text-align: center;
+  }
+  
+  input {
+    width: 100%;
+    background: #222;
+    color: white;
+    font-size: 1.5rem;
+    padding: 3px;
+    border-radius: 8px;
+    margin-right:2px;
+    margin-bottom: 8px;
+    border: none;
+    text-align: right;
+  }
+  
+  .message {
+    height: 18px;
+    font-size: 0.85rem;
+    color: green;
+  }
+  
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  
+  button {
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    transition: transform 0.1s, background 0.3s;
+  }
+  
+  button:active {
+    transform: scale(0.9);
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  }
+  
+  .action-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+  }
+  
+  .history-panel {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100%;
+    background: rgba(255,255,255,0.95);
+    box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+    padding: 15px;
+    transition: right 0.3s ease;
+  }
+  
+  .history-panel.active {
+    right: 0;
+  }
+  
+  .history-panel h2 {
+    margin-top: 0;
+  }
+  
+  #historyList {
+    list-style: none;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+  
